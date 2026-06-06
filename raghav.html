@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Raghav Malodia | Portfolio</title>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            cursor: default;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            transition: 0.4s;
+        }
+
+        body.dark {
+            background: #0b0b0f;
+            color: white;
+        }
+
+        .intro {
+            height: 100vh;
+            background: radial-gradient(circle at top, #ffffff, #dcecff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            transition: 0.8s;
+        }
+
+        body.dark .intro {
+            background: radial-gradient(circle at top, #1b1b25, #050505);
+        }
+
+        .intro.hide {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-100%);
+        }
+
+        .intro h1 {
+            font-size: 70px;
+            margin: 0;
+            letter-spacing: -3px;
+            animation: zoomIn 1s ease;
+        }
+
+        .intro p {
+            font-size: 22px;
+            color: #6e6e73;
+        }
+
+        .loading-text {
+            color: #0071e3 !important;
+            font-weight: 600;
+            animation: pulse 1s infinite;
+        }
+
+        nav {
+            min-height: 60px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 10px;
+        }
+
+        body.dark nav {
+            background: rgba(20, 20, 25, 0.85);
+            border-bottom: 1px solid #333;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #0071e3;
+        }
+
+        .toggle {
+            border: none;
+            padding: 10px 14px;
+            border-radius: 25px;
+            background: #0071e3;
+            color: white;
+            cursor: pointer;
+        }
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 55px 30px;
+        }
+
+        .hero {
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .tag {
+            color: #0071e3;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .hero h1 {
+            font-size: 76px;
+            line-height: 1;
+            margin: 0;
+            letter-spacing: -3px;
+            animation: fadeUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 22px;
+            max-width: 520px;
+            line-height: 1.5;
+            color: #6e6e73;
+            animation: fadeUp 1.2s ease;
+        }
+
+        body.dark p,
+        body.dark li {
+            color: #c7c7cc;
+        }
+
+        h2 {
+            font-size: 42px;
+            letter-spacing: -1.5px;
+            margin-bottom: 5px;
+        }
+
+        h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        p,
+        li {
+            color: #6e6e73;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 34px;
+            margin-top: 18px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.06);
+            transition: 0.35s;
+        }
+
+        body.dark .card {
+            background: #17171c;
+            box-shadow: 0 20px 45px rgba(255, 255, 255, 0.04);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.01);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 24px;
+            background: #0071e3;
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            transform: scale(1.06);
+            background: #005bb5;
+        }
+
+        .contact-link {
+            color: #0071e3;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: 0.8s ease;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px;
+            color: #86868b;
+            font-size: 14px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @media(max-width: 800px) {
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                text-align: center;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 52px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro h1 {
+                font-size: 46px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="intro" id="intro">
+        <div>
+            <h1>Raghav Malodia</h1>
+            <p>Student • Leader • Future Tech Expert</p>
+            <p class="loading-text">Entering portfolio...</p>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#education">Education</a>
+        <a href="#awards">Awards</a>
+        <a href="#ambition">Ambition</a>
+        <a href="#contact">Contact</a>
+        <button class="toggle" id="modeIcon" onclick="toggleDark()">🌙</button>
+    </nav>
+
+    <section class="hero" id="home">
+        <div>
+            <div class="tag">Student • Leader • Future Tech Expert</div>
+
+            <h1>Raghav<br>Malodia</h1>
+
+            <p>
+                I am a Class 9 student at Manav Rachna International School.
+                I enjoy technology, coding, cricket, science, and leadership.
+            </p>
+
+            <a href="#contact" class="button">Contact Me</a>
+        </div>
+    </section>
+
+    <section id="education" class="hidden">
+        <h2>Education</h2>
+
+        <div class="card">
+            <h3>Manav Rachna International School</h3>
+            <p>
+                Currently studying in Class 9. I am interested in academics,
+                technology, science, coding, and leadership activities.
+            </p>
+        </div>
+    </section>
+
+    <section id="awards" class="hidden">
+        <h2>Awards & Achievements</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Science Competition</h3>
+                <p>
+                    Won awards for performance and participation in science-based competitions.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Technology & Coding</h3>
+                <p>
+                    Passionate about learning websites, coding, and creative digital ideas.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Cricket Captain</h3>
+                <p>
+                    Captain of the cricket team, showing leadership and teamwork.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Student Leader</h3>
+                <p>
+                    Focused on discipline, confidence, learning, and improving every day.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="ambition" class="hidden">
+        <h2>My Ambition</h2>
+
+        <div class="card">
+            <h3>To Become a Tech Expert</h3>
+            <p>
+                My goal is to become a technology expert and use my skills to help
+                people and make the world better through smart and useful ideas.
+            </p>
+        </div>
+    </section>
+
+    <section id="contact" class="hidden">
+        <h2>Contact</h2>
+
+        <div class="card">
+            <h3>Let’s Connect</h3>
+
+            <p>
+                Email:
+                <a class="contact-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=raghav.malodia12@gmail.com"
+                    target="_blank">
+                    raghav.malodia12@gmail.com
+                </a>
+            </p>
+
+            <p>School: Manav Rachna International School</p>
+            <p>Location: India</p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Raghav Malodia. Designed with a clean premium style.
+    </footer>
+
+    <script>
+        setTimeout(function () {
+            document.getElementById("intro").classList.add("hide");
+        }, 3000);
+
+        function updateIcon() {
+            const icon = document.getElementById("modeIcon");
+
+            if (document.body.classList.contains("dark")) {
+                icon.innerHTML = "☀️";
+            } else {
+                icon.innerHTML = "🌙";
+            }
+        }
+
+        function toggleDark() {
+            document.body.classList.toggle("dark");
+
+            if (document.body.classList.contains("dark")) {
+                localStorage.setItem("theme", "dark");
+            } else {
+                localStorage.setItem("theme", "light");
+            }
+
+            updateIcon();
+        }
+
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark");
+        }
+
+        updateIcon();
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                }
+            });
+        });
+
+        const hiddenElements = document.querySelectorAll(".hidden");
+
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+
+</body>
+
+</html>
